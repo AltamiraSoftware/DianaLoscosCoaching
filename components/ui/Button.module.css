@@ -9,5 +9,5 @@
   font-weight: 650;
   text-decoration: none;
 }
-.onDark:hover:not(:disabled) { background: var(--diana-mint); border-color: var(--diana-mint); }
+.onDark:hover:not(:disabled) { background: var(--diana-mint); border-color: var(--diana-mint); color: var(--diana-deep); }
 .onDark:focus-visible { outline: 3px solid var(--diana-mint); outline-offset: 3px; }

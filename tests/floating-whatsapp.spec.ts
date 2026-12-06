@@ -78,18 +78,18 @@ test('el hover vuelve a destacar los enlaces del menú', async ({ page }) => {
   const nav = page.getByRole('navigation', { name: 'Navegación principal' });
   const about = nav.getByRole('link', { name: 'Sobre mí' });
   await about.hover();
-  await expect(about).toHaveCSS('color', 'rgb(11, 111, 106)');
+  await expect(about).toHaveCSS('color', 'rgb(0, 96, 89)');
   expect(await about.evaluate(element => getComputedStyle(element, '::after').height)).toBe('2px');
 
   const active = nav.getByRole('link', { name: 'Inicio' });
   await active.hover();
-  await expect(active).toHaveCSS('color', 'rgb(11, 111, 106)');
+  await expect(active).toHaveCSS('color', 'rgb(0, 96, 89)');
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Abrir menú' }).click();
   const mobileAbout = page.getByRole('navigation', { name: 'Navegación móvil' }).getByRole('link', { name: 'Sobre mí' });
   await mobileAbout.hover();
-  await expect(mobileAbout).toHaveCSS('background-color', 'rgb(231, 238, 234)');
+  await expect(mobileAbout).toHaveCSS('background-color', 'rgb(210, 244, 238)');
 });
 
 for (const width of [1440, 2560]) {

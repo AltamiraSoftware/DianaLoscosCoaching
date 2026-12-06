@@ -1,83 +1,78 @@
-/*
-  Diana Loscos · tokens de marca
-  Capa aditiva: no reescribe variables ni clases del proyecto existente.
-*/
-
+/* Diana Loscos · fuente única de verdad cromática y semántica. */
 :root {
-  --diana-page: #F8FAF9;
-  --diana-mist: #E6EEE9;
-  --diana-petrol: #1E5255;
-  --diana-deep: #174E4C;
-  --diana-clay: #9C4B3A;
-  --diana-story: #006059;
-  --diana-mint: #D2F4EE;
-  --diana-teal-hover: #103f3c;
-  --diana-sage: #9caf98;
-  --diana-sage-light: #cbd5c5;
-  --diana-cream-warm: #f5f0e7;
-  --diana-white-warm: #fffdf8;
-  --diana-ink-soft: #173532;
-  --diana-forest: #2F6B62;
+  /* Paleta corporativa aprobada */
+  --crema: #F7F3EB;
+  --blanco-calido: #FFFDF8;
+  --menta: #D2F4EE;
+  --aqua-splash: #85CED1;
+  --petroleo: #1E5255;
+  --verde-profundo: #103F3C;
+  --verde-marca: #006059;
+  --terracota: #9C4B3A;
+  --coral: #E06A4E;
+  --tinta: #122025;
+  --grafito: #465258;
 
-  /* Color */
-  --diana-ink-deep: #122025;
-  --diana-ink: #182429;
-  --diana-graphite: #465258;
-  --diana-cream: #f7f3eb;
-  --diana-white: #ffffff;
-  --diana-mist-nav: #e7eeea;
-  --diana-border: rgba(24, 36, 41, 0.16);
-  --diana-clay-muted: #c46f5a;
+  /* Alias compatibles y roles semánticos */
+  --diana-cream: var(--crema);
+  --diana-cream-warm: var(--crema);
+  --diana-white: var(--blanco-calido);
+  --diana-white-warm: var(--blanco-calido);
+  --diana-mint: var(--menta);
+  --diana-aqua: var(--aqua-splash);
+  --diana-petrol: var(--petroleo);
+  --diana-deep: var(--verde-profundo);
+  --diana-story: var(--verde-marca);
+  --diana-clay: var(--terracota);
+  --diana-ink: var(--tinta);
+  --diana-ink-deep: var(--tinta);
+  --diana-graphite: var(--grafito);
+  --diana-page: var(--crema);
+  --diana-mist: var(--menta);
+  --diana-mist-nav: var(--menta);
+  --diana-forest: var(--petroleo);
+  --diana-teal-hover: var(--verde-profundo);
+  --diana-sage: var(--verde-marca);
+  --diana-sage-light: var(--menta);
+  --diana-clay-muted: var(--terracota);
+  --diana-ink-soft: var(--verde-profundo);
+  --diana-surface: var(--blanco-calido);
+  --diana-surface-alt: var(--menta);
+  --diana-surface-aqua: var(--aqua-splash);
+  --diana-text: var(--tinta);
+  --diana-text-secondary: var(--grafito);
+  --diana-text-inverse: var(--crema);
+  --diana-heading: var(--verde-profundo);
+  --diana-link: var(--verde-marca);
+  --diana-link-hover: var(--petroleo);
+  --diana-cta: var(--coral);
+  /* Blanco sobre coral solo alcanza 3.31:1; tinta conserva AA para texto normal. */
+  --diana-cta-text: var(--tinta);
+  --diana-cta-hover: var(--verde-profundo);
+  --diana-cta-hover-text: var(--crema);
+  --diana-border: color-mix(in srgb, var(--tinta) 16%, transparent);
+  --diana-border-strong: color-mix(in srgb, var(--verde-profundo) 42%, transparent);
+  --diana-overlay-ink-05: color-mix(in srgb, var(--tinta) 5%, transparent);
+  --diana-overlay-ink-08: color-mix(in srgb, var(--tinta) 8%, transparent);
+  --diana-overlay-ink-12: color-mix(in srgb, var(--tinta) 12%, transparent);
+  --diana-overlay-mint-25: color-mix(in srgb, var(--menta) 25%, transparent);
+  --diana-overlay-mint-45: color-mix(in srgb, var(--menta) 45%, transparent);
+  --diana-focus: var(--verde-marca);
+  --diana-error: var(--terracota);
 
-  /* Tipografía: las fuentes se cargan en el proyecto, no desde esta capa. */
   --diana-font-display: "Newsreader", Georgia, serif;
   --diana-font-body: "Manrope", Arial, sans-serif;
-
-  /* Espaciado */
-  --diana-space-1: 0.25rem;
-  --diana-space-2: 0.5rem;
-  --diana-space-3: 0.75rem;
-  --diana-space-4: 1rem;
-  --diana-space-5: 1.5rem;
-  --diana-space-6: 2rem;
-  --diana-space-7: 3rem;
-  --diana-space-8: 4rem;
-  --diana-space-9: 6rem;
-
-  /* Forma */
-  --diana-radius-sm: 0.5rem;
-  --diana-radius-md: 0.75rem;
-  --diana-radius-lg: 1.125rem;
-  --diana-radius-pill: 999px;
-  --diana-shadow-card: 0 12px 32px rgba(24, 36, 41, 0.08);
-
-  /* Motion */
-  --diana-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --diana-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
-  --diana-duration-fast: 150ms;
-  --diana-duration-base: 220ms;
-  --diana-duration-slow: 420ms;
-
-  /* Accesibilidad */
-  --diana-focus-ring: 0 0 0 3px rgba(196, 111, 90, 0.36);
+  --diana-space-1: 0.25rem; --diana-space-2: 0.5rem; --diana-space-3: 0.75rem;
+  --diana-space-4: 1rem; --diana-space-5: 1.5rem; --diana-space-6: 2rem;
+  --diana-space-7: 3rem; --diana-space-8: 4rem; --diana-space-9: 6rem;
+  --diana-radius-sm: 0.5rem; --diana-radius-md: 0.75rem; --diana-radius-lg: 1.125rem; --diana-radius-pill: 999px;
+  --diana-shadow-card: 0 12px 32px var(--diana-overlay-ink-08);
+  --diana-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1); --diana-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --diana-duration-fast: 150ms; --diana-duration-base: 220ms; --diana-duration-slow: 420ms;
+  --diana-focus-ring: 0 0 0 3px color-mix(in srgb, var(--diana-focus) 36%, transparent);
 }
 
-.diana-surface-ivory {
-  background: var(--diana-cream);
-  color: var(--diana-ink);
-}
-
-.diana-surface-white {
-  background: var(--diana-white);
-  color: var(--diana-ink);
-}
-
-.diana-surface-petrol {
-  background: var(--diana-petrol);
-  color: var(--diana-white);
-}
-
-.diana-eyebrow {
-  color: var(--diana-petrol);
-}
-
+.diana-surface-ivory { background: var(--diana-page); color: var(--diana-text); }
+.diana-surface-white { background: var(--diana-surface); color: var(--diana-text); }
+.diana-surface-petrol { background: var(--diana-petrol); color: var(--diana-text-inverse); }
+.diana-eyebrow { color: var(--diana-link); }

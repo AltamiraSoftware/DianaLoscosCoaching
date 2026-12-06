@@ -3,9 +3,9 @@
 }
 @media (max-width: 620px) {.service-card, .service-card + .service-card { min-height: 0; padding: 27px 0; border-left: 0; border-bottom: 1px solid rgba(24,36,41,.22); }.service-card > p:not(:global(.eyebrow)) { max-width: 400px; }.service-card :global(.brand-link) { margin-top: 8px; }
 }
-.service-card, .service-card + .service-card { padding: 28px; border: 1px solid #d2dfdb; border-radius: 18px; background: #f8faf9; }
+.service-card, .service-card + .service-card { padding: 28px; border: 1px solid var(--diana-border); border-radius: 18px; background: var(--diana-surface); }
 .service-card:hover, .service-card:focus-within { border-color: var(--diana-deep); box-shadow: 0 6px 14px rgb(24 36 41 / 5%); }
-@media (max-width: 620px) {.service-card, .service-card + .service-card { padding: 24px; border: 1px solid #d2dfdb; }
+@media (max-width: 620px) {.service-card, .service-card + .service-card { padding: 24px; border: 1px solid var(--diana-border); }
 }
 .service-card {
   display: flex;
@@ -23,7 +23,7 @@
 .service-card:hover, .service-card:focus-visible {
   border-color: var(--diana-petrol);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgb(24 36 41 / 5%);
+  box-shadow: 0 4px 12px var(--diana-overlay-ink-05);
 }
 .service-card:focus-visible { outline: 3px solid var(--diana-clay-muted); outline-offset: 3px; }
 .service-card-action {

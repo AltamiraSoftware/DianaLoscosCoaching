@@ -6,7 +6,7 @@
 .poster { position: relative; display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; flex-direction: column; gap: 14px; overflow: hidden; border: 0; background: var(--diana-deep); color: var(--diana-white); }
 .poster img { object-fit: cover; opacity: .54; }
 .play, .posterLabel { position: relative; z-index: 1; }
-.play { display: grid; width: 64px; height: 64px; place-items: center; padding-left: 4px; border: 1px solid var(--diana-white); border-radius: 50%; background: rgb(23 78 76 / 85%); font-size: 22px; }
+.play { display: grid; width: 64px; height: 64px; place-items: center; padding-left: 4px; border: 1px solid var(--diana-white); border-radius: 50%; background: var(--diana-petrol); font-size: 22px; }
 .posterLabel { font-size: 14px; font-weight: 700; }
 .fallback { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: var(--diana-mint); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 .light .fallback { color: var(--diana-story); }

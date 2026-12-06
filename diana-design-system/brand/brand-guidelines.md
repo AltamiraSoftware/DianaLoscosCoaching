@@ -12,12 +12,12 @@ La home puede hablar de desarrollo personal y profesional. Las páginas de servi
 
 | Rol | Token | HEX | Uso |
 | --- | --- | --- | --- |
-| Primario | petróleo | #1e5153 | CTA principal, fondos de cierre, enlaces destacados. |
-| Acento | arcilla | #c46f5a | Punto del logo, foco y detalles puntuales; nunca como color dominante. |
-| Texto | tinta | #182429 | Titulares y texto de alto contraste. |
-| Fondo | marfil | #f7f3eb | Base cálida de la landing. |
-| Superficie | blanco | #ffffff | Tarjetas, formularios y bloques de lectura. |
-| Fondo suave | niebla | #e7eeea | Alternancia de secciones o áreas de proceso. |
+| Conversión | coral | #e06a4e | CTA principal; texto tinta para cumplir contraste AA. |
+| Fondo oscuro | verde profundo | #103f3c | Cierres y bloques editoriales oscuros. |
+| Texto | tinta | #122025 | Lectura de alto contraste. |
+| Fondo | crema | #f7f3eb | Base cálida de la landing. |
+| Superficie | blanco cálido | #fffdf8 | Tarjetas, formularios y bloques de lectura. |
+| Fondo suave | menta | #d2f4ee | Alternancia de secciones y detalles. |
 | Texto secundario | grafito | #465258 | Párrafos y metadatos. |
 
 No añadir colores de marca adicionales. El verde bosque y el terracota oscuro del sistema anterior no deben reaparecer.

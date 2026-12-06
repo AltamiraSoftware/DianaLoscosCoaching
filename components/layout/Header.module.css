@@ -46,8 +46,8 @@
   opacity: 0;
 }
 .desktop-nav .nav-link { transition: color .2s ease; }
-.desktop-nav .nav-link:hover { color: #0b6f6a; }
-.desktop-nav .nav-link:focus-visible { color: #0b6f6a; }
+.desktop-nav .nav-link:hover { color: var(--diana-link); }
+.desktop-nav .nav-link:focus-visible { color: var(--diana-link); }
 .desktop-nav .nav-link:hover::after { height: 2px; background: currentColor; }
 .desktop-nav .nav-link:focus-visible::after { height: 2px; background: currentColor; }
 .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
@@ -58,6 +58,9 @@
 .mobile-service-choices[hidden] { display: none; }
 .nav-dropdown-link { display: block; min-height: 56px; padding: 9px 4px; border-bottom: 1px solid rgba(24,36,41,.1); transition: color .22s ease; }
 .nav-dropdown-link:last-child { border-bottom: 0; }
+.nav-submenu { position: relative; border-bottom: 1px solid var(--diana-border); }
+.nav-submenu-trigger { display: flex; width: 100%; min-height: 56px; align-items: center; justify-content: space-between; padding: 9px 4px; border: 0; background: transparent; color: var(--diana-ink); font: inherit; font-size: 13px; font-weight: 800; text-align: left; }
+.nav-submenu-panel { padding: 0 0 8px 14px; border-left: 2px solid var(--diana-link); }
 .nav-dropdown-link:hover { background: var(--diana-mist); color: var(--diana-petrol); }
 .nav-dropdown-link:focus-visible { background: var(--diana-mist); color: var(--diana-petrol); }
 .nav-dropdown-link[data-active="true"] { color: var(--diana-petrol); }
@@ -120,10 +123,10 @@
 
 /* Franja editorial y detalles de marca de la cabecera. */
 .site-header { height: auto; }
-.infoBar { background: var(--diana-deep); color: #f4f5ee; font-size: 11px; letter-spacing: .045em; }
+.infoBar { background: var(--diana-deep); color: var(--diana-text-inverse); font-size: 11px; letter-spacing: .045em; }
 .infoInner { min-height: 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .infoInner > span { display: inline-flex; align-items: center; gap: 8px; }
-.infoDot { width: 7px; height: 7px; border-radius: 50%; background: #b9d9c8; box-shadow: 0 0 0 3px rgb(185 217 200 / 16%); }
+.infoDot { width: 7px; height: 7px; border-radius: 50%; background: var(--diana-mint); box-shadow: 0 0 0 3px var(--diana-overlay-mint-25); }
 .brand { position: relative; }
 .brand::after { content: ''; position: absolute; right: -12px; height: 30px; width: 1px; background: var(--diana-border); }
 @media (max-width: 1120px) { .brand::after { display: none; } }

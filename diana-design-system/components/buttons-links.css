@@ -24,25 +24,27 @@
 }
 
 .diana-button--primary {
-  background: var(--diana-petrol);
-  color: var(--diana-white);
+  background: var(--diana-cta);
+  border-color: var(--diana-cta);
+  color: var(--diana-cta-text);
 }
 
 .diana-button--primary:hover {
-  background: var(--diana-ink-deep);
-  color: var(--diana-white);
+  background: var(--diana-cta-hover);
+  border-color: var(--diana-cta-hover);
+  color: var(--diana-cta-hover-text);
   transform: translateY(-1px);
 }
 
 .diana-button--outline {
-  border-color: var(--diana-petrol);
+  border-color: var(--diana-link);
   background: transparent;
-  color: var(--diana-petrol);
+  color: var(--diana-link);
 }
 
 .diana-button--outline:hover {
-  background: var(--diana-petrol);
-  color: var(--diana-white);
+  background: var(--diana-link);
+  color: var(--diana-text-inverse);
 }
 
 .diana-text-link {
@@ -50,7 +52,7 @@
   gap: 0.4rem;
   align-items: center;
   border-bottom: 1px solid currentColor;
-  color: var(--diana-petrol);
+  color: var(--diana-link);
   font-family: var(--diana-font-body);
   font-weight: 700;
   line-height: 1.4;
@@ -59,7 +61,7 @@
 }
 
 .diana-text-link:hover {
-  color: var(--diana-clay-muted);
+  color: var(--diana-link-hover);
 }
 
 .diana-button:focus-visible,

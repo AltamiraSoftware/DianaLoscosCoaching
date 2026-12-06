@@ -5,6 +5,12 @@
 @theme inline {
   --font-sans: var(--font-manrope);
   --font-serif: var(--font-newsreader);
+  --color-diana-page: var(--diana-page);
+  --color-diana-surface: var(--diana-surface);
+  --color-diana-aqua: var(--diana-aqua);
+  --color-diana-deep: var(--diana-deep);
+  --color-diana-link: var(--diana-link);
+  --color-diana-cta: var(--diana-cta);
 }
 
 :root { color-scheme: light; scroll-behavior: smooth; --nav-selected-animation: nav-selected-underline .8s linear both; --hero-reveal-animation: hero-reveal .72s both; --portrait-reveal-animation: portrait-reveal .78s .2s both; }
@@ -14,12 +20,12 @@ input { font: inherit; }
 textarea { font: inherit; }
 button { font: inherit; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 3px solid var(--diana-clay-muted); outline-offset: 4px; }
-button:focus-visible { outline: 3px solid var(--diana-clay-muted); outline-offset: 4px; }
-input:focus-visible { outline: 3px solid var(--diana-clay-muted); outline-offset: 4px; }
-textarea:focus-visible { outline: 3px solid var(--diana-clay-muted); outline-offset: 4px; }
-summary:focus-visible { outline: 3px solid var(--diana-clay-muted); outline-offset: 4px; }
-::selection { background: #c8dcd5; color: var(--diana-ink); }
+a:focus-visible { outline: 3px solid var(--diana-focus); outline-offset: 4px; }
+button:focus-visible { outline: 3px solid var(--diana-focus); outline-offset: 4px; }
+input:focus-visible { outline: 3px solid var(--diana-focus); outline-offset: 4px; }
+textarea:focus-visible { outline: 3px solid var(--diana-focus); outline-offset: 4px; }
+summary:focus-visible { outline: 3px solid var(--diana-focus); outline-offset: 4px; }
+::selection { background: var(--diana-mint); color: var(--diana-ink); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .track-sentinel { display: block; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .skip-link { position: fixed; z-index: 1000; left: 16px; top: -80px; padding: 12px 18px; background: var(--diana-ink); color: white; }
@@ -39,14 +45,14 @@ h3 { margin-top: 0; text-wrap: balance; line-height: 1.18; }
 .button:focus-visible .arrow-icon { transform: translateX(4px); }
 .button:active:not(:disabled) { transform: translateY(0); }
 .button:disabled { cursor: wait; opacity: .65; }
-.button-primary { background: var(--diana-deep); border-color: var(--diana-deep); color: var(--diana-white-warm); }
-.button-primary:hover:not(:disabled) { background: var(--diana-teal-hover); border-color: var(--diana-teal-hover); }
-.button-secondary { background: transparent; border-color: rgb(23 79 75 / 45%); color: var(--diana-deep); box-shadow: none; }
-.button-secondary:hover:not(:disabled) { background: rgb(156 175 152 / 14%); border-color: var(--diana-deep); }
+.button-primary { background: var(--diana-cta); border-color: var(--diana-cta); color: var(--diana-cta-text); }
+.button-primary:hover:not(:disabled) { background: var(--diana-cta-hover); border-color: var(--diana-cta-hover); color: var(--diana-cta-hover-text); }
+.button-secondary { background: transparent; border-color: var(--diana-border-strong); color: var(--diana-link); box-shadow: none; }
+.button-secondary:hover:not(:disabled) { background: var(--diana-surface-alt); border-color: var(--diana-link); }
 .button-light { background: var(--diana-cream-warm); border-color: var(--diana-cream-warm); color: var(--diana-deep); }
 .button-light:hover:not(:disabled) { background: var(--diana-white-warm); border-color: var(--diana-white-warm); }
 .button-ghost { background: transparent; border-color: transparent; color: var(--diana-deep); box-shadow: none; }
-.button-ghost:hover:not(:disabled) { background: rgb(156 175 152 / 14%); }
+.button-ghost:hover:not(:disabled) { background: var(--diana-surface-alt); }
 .arrow-icon { display: inline-block; flex: none; font-size: 19px; font-weight: 400; line-height: .8; transition: transform 300ms cubic-bezier(.2,.8,.2,1); }
 .brand-link { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; width: fit-content; max-width: 100%; color: var(--diana-deep); font-size: 14px; font-weight: 600; line-height: 1.4; text-decoration: none; transition: color 300ms cubic-bezier(.2,.8,.2,1); }
 .brand-link::after { content: ''; position: absolute; left: 0; bottom: 3px; width: 100%; height: 2px; background: var(--diana-sage); transform: scaleX(.28); transform-origin: left; transition: transform 300ms cubic-bezier(.2,.8,.2,1), background-color 300ms; }
@@ -61,8 +67,8 @@ h3 { margin-top: 0; text-wrap: balance; line-height: 1.18; }
 .brand-link-light:focus-visible { color: var(--diana-white-warm); }
 .brand-link-light:hover::after { background: var(--diana-white-warm); }
 .brand-link-light:focus-visible::after { background: var(--diana-white-warm); }
-.button:focus-visible { outline: 3px solid var(--diana-teal-hover); outline-offset: 4px; }
-.brand-link:focus-visible { color: var(--diana-teal-hover); outline: 3px solid var(--diana-teal-hover); outline-offset: 4px; }
+.button:focus-visible { outline: 3px solid var(--diana-focus); outline-offset: 4px; }
+.brand-link:focus-visible { color: var(--diana-link-hover); outline: 3px solid var(--diana-focus); outline-offset: 4px; }
 
 /* Action hierarchy: these prefixed rules do not apply to the header controls. */
 .diana-button {
@@ -74,10 +80,10 @@ h3 { margin-top: 0; text-wrap: balance; line-height: 1.18; }
   box-shadow: none;
   text-decoration: none;
 }
-.diana-button--primary { background: var(--diana-petrol); border-color: var(--diana-petrol); color: var(--diana-white); }
-.diana-button--primary:hover:not(:disabled) { background: var(--diana-ink-deep); border-color: var(--diana-ink-deep); color: var(--diana-white); transform: translateY(-1px); box-shadow: none; }
-.diana-button--secondary { background: transparent; border-color: var(--diana-petrol); color: var(--diana-petrol); }
-.diana-button--secondary:hover:not(:disabled) { background: var(--diana-petrol); border-color: var(--diana-petrol); color: var(--diana-white); transform: translateY(-1px); box-shadow: none; }
+.diana-button--primary { background: var(--diana-cta); border-color: var(--diana-cta); color: var(--diana-cta-text); }
+.diana-button--primary:hover:not(:disabled) { background: var(--diana-cta-hover); border-color: var(--diana-cta-hover); color: var(--diana-cta-hover-text); transform: translateY(-1px); box-shadow: none; }
+.diana-button--secondary { background: transparent; border-color: var(--diana-link); color: var(--diana-link); }
+.diana-button--secondary:hover:not(:disabled) { background: var(--diana-link); border-color: var(--diana-link); color: var(--diana-text-inverse); transform: translateY(-1px); box-shadow: none; }
 .diana-button:focus-visible { outline: 3px solid var(--diana-clay-muted); outline-offset: 3px; box-shadow: var(--diana-focus-ring); }
 .diana-button.button-light { background: var(--diana-cream); border-color: var(--diana-cream); color: var(--diana-petrol); }
 .diana-button.button-light:hover:not(:disabled) { background: var(--diana-white); border-color: var(--diana-white); color: var(--diana-petrol); }
@@ -99,8 +105,8 @@ h3 { margin-top: 0; text-wrap: balance; line-height: 1.18; }
 .eyebrow { margin: 0 0 20px; color: var(--diana-petrol); line-height: 1.45; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; font-size: 12px; }
 
 /* Continuidad visual con la web original: teal, superficies claras, curvas y retrato cercano. */
-body { margin: 0; color: var(--diana-ink); font-family: var(--font-manrope), Arial, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; background: #f8faf9; }
-.section-ivory { background: #f8faf9; }
+body { margin: 0; color: var(--diana-text); font-family: var(--font-manrope), Arial, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; background: var(--diana-page); }
+.section-ivory { background: var(--diana-page); }
 .section-mist { background: var(--diana-mist); }
 .section-heading h2 { font-weight: 600; margin: 0; font-size: clamp(42px, 5vw, 72px); }
 .section-heading::after { content: ''; display: block; width: 70px; height: 3px; margin-top: 25px; border-radius: 999px; background: var(--diana-forest); }
@@ -112,7 +118,7 @@ body { margin: 0; color: var(--diana-ink); font-family: var(--font-manrope), Ari
 .section-heading-center .divider { display: flex; justify-content: center; }
 .section-heading-dark { color: var(--diana-white); }
 .section-heading-dark .eyebrow { color: var(--diana-mint); }
-.section-heading-dark .section-lede { color: #e2efec; }
+.section-heading-dark .section-lede { color: var(--diana-mint); }
 .section-heading-dark::after { background: var(--diana-mint); }
 
 /* El activo procede de la ruta; la rotación procede solo de aria-expanded. */
@@ -140,4 +146,4 @@ body { margin: 0; color: var(--diana-ink); font-family: var(--font-manrope), Ari
 
 /* Colores explícitos para encabezados sobre superficies oscuras. */
 .section-heading.section-heading-dark .eyebrow { color: var(--diana-mint); }
-.section-heading.section-heading-dark .section-lede { color: #e2efec; }
+.section-heading.section-heading-dark .section-lede { color: var(--diana-mint); }

@@ -15,18 +15,21 @@ import { site } from '@/lib/site';
 type Variant = 'desktop' | 'mobile';
 
 type NavLink = { type: 'link'; label: string; href: string; detail?: string; mobileOnly?: boolean };
-type NavDropdown = { type: 'dropdown'; id: string; label: string; children: readonly NavLink[] };
+type NavGroup = { type: 'group'; id: string; label: string; children: readonly NavLink[] };
+type NavDropdown = { type: 'dropdown'; id: string; label: string; children: readonly (NavLink | NavGroup)[] };
 type NavItem = NavLink | NavDropdown;
 
 const navigation: readonly NavItem[] = [
   { type: 'link', label: 'Inicio', href: '/' },
   {
-    type: 'dropdown', id: 'coaching', label: 'Coaching profesional', children: [
+    type: 'dropdown', id: 'services', label: 'Servicios', children: [
       { type: 'link', label: 'Coaching personal', href: '/coaching-personal-online/', detail: 'Decisiones y cambios personales' },
-      { type: 'link', label: 'Coaching profesional', href: '/coaching-profesional/', detail: 'Cambio, bloqueo y decisiones' },
-      { type: 'link', label: 'Cambio profesional', href: '/cambio-profesional/', detail: 'Cuando algo ha cambiado en tu trabajo' },
-      { type: 'link', label: 'Liderazgo para nuevos managers', href: '/liderazgo-nuevos-managers/', detail: 'Empiezas a liderar' },
-      { type: 'link', label: 'Coaching ejecutivo', href: '/coaching-ejecutivo/', detail: 'Decisiones con responsabilidad' },
+      { type: 'group', id: 'professional', label: 'Coaching profesional', children: [
+        { type: 'link', label: 'Coaching profesional', href: '/coaching-profesional/', detail: 'Cambio, bloqueo y decisiones' },
+        { type: 'link', label: 'Cambio profesional', href: '/cambio-profesional/', detail: 'Cuando algo ha cambiado en tu trabajo' },
+        { type: 'link', label: 'Liderazgo para nuevos managers', href: '/liderazgo-nuevos-managers/', detail: 'Empiezas a liderar' },
+        { type: 'link', label: 'Coaching ejecutivo', href: '/coaching-ejecutivo/', detail: 'Decisiones con responsabilidad' },
+      ] },
     ],
   },
   { type: 'link', label: 'Sobre mí', href: '/sobre-mi/' },
@@ -42,7 +45,7 @@ const isRouteActive = (pathname: string, href: string) => {
   return current === target || (target !== '/' && current.startsWith(`${target}/`));
 };
 const isNavigationItemActive = (item: NavItem, pathname: string) => item.type === 'dropdown'
-  ? item.children.some(child => isRouteActive(pathname, child.href))
+  ? item.children.some(child => child.type === 'link' ? isRouteActive(pathname, child.href) : child.children.some(link => isRouteActive(pathname, link.href)))
   : isRouteActive(pathname, item.href);
 
 export function Header() {
@@ -124,7 +127,7 @@ export function Header() {
       const key = `${variant}-${item.id}`;
       const isOpen = openDropdown === key;
       const isActive = isNavigationItemActive(item, pathname);
-      const selectedChild = item.children.find(child => isRouteActive(pathname, child.href));
+      const selectedChild = item.children.flatMap(child => child.type === 'link' ? [child] : child.children).find(child => isRouteActive(pathname, child.href));
       return <div
         key={key}
         ref={node => { dropdownRefs.current[key] = node; }}
@@ -149,6 +152,11 @@ export function Header() {
           hidden={!isOpen}
         >
           {item.children.map(child => {
+            if (child.type === 'group') {
+              const groupKey = `${key}-${child.id}`;
+              const groupOpen = openDropdown === groupKey;
+              return <div key={groupKey} className={headerStyles['nav-submenu']}><button type="button" className={variant === 'desktop' ? headerStyles['nav-submenu-trigger'] : `${headerStyles['mobile-nav-link']} ${headerStyles['mobile-services-trigger']}`} aria-expanded={groupOpen} aria-controls={`nav-${groupKey}`} onClick={() => setOpenDropdown(current => current === groupKey ? key : groupKey)}><span>{child.label}</span><ChevronDownIcon /></button><div id={`nav-${groupKey}`} className={variant === 'desktop' ? headerStyles['nav-submenu-panel'] : headerStyles['mobile-service-choices']} hidden={!groupOpen}>{child.children.map(link => <Link key={link.href} href={link.href} className={variant === 'desktop' ? headerStyles['nav-dropdown-link'] : `${headerStyles['mobile-nav-link']} ${headerStyles['mobile-service-link']}`} aria-current={normalizePath(pathname) === normalizePath(link.href) ? 'page' : undefined} data-active={isRouteActive(pathname, link.href)} onClick={closeNavigation}><span>{link.label}</span>{link.detail && <small>{link.detail}</small>}</Link>)}</div></div>;
+            }
             const exact = normalizePath(pathname) === normalizePath(child.href);
             return <Link
               key={child.href}

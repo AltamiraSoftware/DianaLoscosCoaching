@@ -6,7 +6,7 @@
   padding: clamp(1.25rem, 2.5vw, 2rem);
   border: 1px solid var(--diana-border);
   border-radius: var(--diana-radius-lg);
-  background: var(--diana-white);
+  background: var(--diana-surface);
   box-shadow: var(--diana-shadow-card);
 }
 
@@ -36,7 +36,7 @@
 }
 
 .diana-card--mist {
-  background: var(--diana-mist-nav);
+  background: var(--diana-surface-alt);
   box-shadow: none;
 }
 
@@ -49,10 +49,10 @@
 .diana-card--petrol .diana-card__number,
 .diana-card--petrol .diana-card__title,
 .diana-card--petrol .diana-card__body {
-  color: var(--diana-white);
+  color: var(--diana-text-inverse);
 }
 
 .diana-card--petrol .diana-card__number {
-  color: var(--diana-mist-nav);
+  color: var(--diana-mint);
 }
 
